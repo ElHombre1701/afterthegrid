@@ -183,16 +183,27 @@ body {
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/kidds-config.js"></script>
 
 <script>
-const SUPABASE_URL = "https://zahhstepmwnpktmvcfmb.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_DCnnjf4vbvsXicM8RsR1Jw_-0i9m5Oh";
+// KIDDs Electronics portal — Supabase configuration
+// This portal uses a SEPARATE Supabase project from production SubstrateNet.
+// Owner: verify RLS policies on this project and decommission if no longer needed.
+// If migrating to the production project, replace these with the fn-supabase-config.js pattern.
+const SUPABASE_URL = window.FN_SUPABASE_URL || "";
+const SUPABASE_ANON_KEY = window.FN_SUPABASE_ANON_KEY || "";
 
 let supabaseClient;
 
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  console.warn("KIDDs portal: Supabase configuration not loaded. Set FN_SUPABASE_URL and FN_SUPABASE_ANON_KEY.");
+}
+
 try {
-  const { createClient } = window.supabase;
-  supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+    const { createClient } = window.supabase;
+    supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
 } catch (error) {
   console.error("Supabase initialization error:", error);
 }

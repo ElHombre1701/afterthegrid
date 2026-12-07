@@ -1,0 +1,6 @@
+// KIDDs Electronics — Supabase Configuration EXAMPLE
+// Copy this file to kidds-config.js and fill in real values.
+// kidds-config.js is gitignored to prevent credential commits.
+
+window.FN_SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+window.FN_SUPABASE_ANON_KEY = "YOUR_ANON_PUBLIC_KEY";
